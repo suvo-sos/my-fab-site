@@ -1,9 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { CloudShader } from "@/components/ui/cloud-shader";
 import WhisperText from "@/components/ui/whisper-text";
-import { mulberry32 } from "@/components/ui/stroke-draw-type-utils/random";
 
 const DAY = { top: "#3876ba", bottom: "#8cbfe8", cloud: "#fbf8f2" };
 const NIGHT = { top: "#04081a", bottom: "#14213d", cloud: "#4d5f83" };
@@ -52,17 +51,6 @@ export default function Home() {
     };
   }, []);
 
-  // Fixed star positions (seeded, so server and client agree).
-  const stars = useMemo(() => {
-    const rand = mulberry32(7);
-    return Array.from({ length: 70 }, () => ({
-      left: rand() * 100,
-      top: rand() * 100,
-      size: 1 + rand() * 1.8,
-      opacity: 0.4 + rand() * 0.6,
-    }));
-  }, []);
-
   const skyTop = lerpColor(DAY.top, NIGHT.top, progress);
   const skyBottom = lerpColor(DAY.bottom, NIGHT.bottom, progress);
   const cloud = lerpColor(DAY.cloud, NIGHT.cloud, progress);
@@ -77,25 +65,6 @@ export default function Home() {
           skyBottomColor={skyBottom}
           cloudColor={cloud}
         />
-        <div
-          className="pointer-events-none absolute inset-0"
-          style={{ opacity: progress }}
-          aria-hidden="true"
-        >
-          {stars.map((s, i) => (
-            <span
-              key={i}
-              className="absolute rounded-full bg-white"
-              style={{
-                left: `${s.left}%`,
-                top: `${s.top}%`,
-                width: s.size,
-                height: s.size,
-                opacity: s.opacity,
-              }}
-            />
-          ))}
-        </div>
       </div>
 
       {/* One short scroll (135vh tall) drives the whole transition. */}
