@@ -1,6 +1,6 @@
 # my-fab-site
 
-A single-page Next.js site with **Ankita Nagati** centred on the page — Vercel black and white, Space Grotesk type.
+A single-page Next.js site with **Ankita Gorain** centred on the page over an animated cloud shader — Instrument Serif type.
 
 ```bash
 npm install
