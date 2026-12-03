@@ -286,7 +286,6 @@ export default function GlyphFanMotionTemplate({
     const panel = q(".gf-panel")
     const dev = q(".gf-dev")
     const devScreen = q(".gf-devscreen")
-    const skyText = q(".gf-skytext")
     const blackout = q(".gf-blackout")
     const line = q(".gf-line")
     const rings = qa(".gf-stageB .gf-ring")
@@ -520,12 +519,10 @@ export default function GlyphFanMotionTemplate({
         put(dev, "height", dh.toFixed(1) + "px")
         put(dev, "transform", "translate3d(" + (PW / 2 - ax * dw).toFixed(1) + "px," + (PH / 2 - ay * dh).toFixed(1) + "px,0) rotateY(" + ry.toFixed(2) + "deg)")
         put(devScreen, "opacity", smooth(0.25, 0.8, e4).toFixed(3))
-        skyText.classList.toggle("gf-on", u > 4.15 && u < 5.3)
         put(blackout, "opacity", smooth(5.78, 6.0, u).toFixed(3))
       } else {
         put(panel, "opacity", "0")
         chip.classList.remove("gf-gone")
-        skyText.classList.remove("gf-on")
         put(blackout, "opacity", "0")
       }
 
@@ -699,14 +696,6 @@ export default function GlyphFanMotionTemplate({
               </div>
             </div>
           </div>
-          <div className="gf-skytext">
-            <p className="gf-st1">
-              <span className="gf-g2">Not just</span> <span>mockups</span>
-            </p>
-            <p className="gf-st2">
-              <span className="gf-g2">Real</span> <span>components</span> <span className="gf-g2">that</span> <span>run</span>
-            </p>
-          </div>
           <div className="gf-blackout" />
         </div>
       </section>
@@ -870,14 +859,6 @@ const CSS =
   ".gf-dev{position:absolute;left:0;top:0;filter:drop-shadow(0 30px 40px rgba(20,40,90,.35))}" +
   ".gf-dev img{width:100%;height:100%}" +
   ".gf-devscreen{position:absolute;left:10.8%;top:6.5%;width:84.5%;height:46.2%;border-radius:3%;background:linear-gradient(160deg,#262626,#060606 60%);opacity:0}" +
-  ".gf-skytext{position:absolute;z-index:55;inset:0;pointer-events:none;color:#fff;font-size:clamp(22px,3.3vw,54px);font-weight:500;letter-spacing:-.025em;line-height:1.1}" +
-  ".gf-skytext p{position:absolute}" +
-  ".gf-st1{left:var(--gut);top:var(--gut)}" +
-  ".gf-st2{right:var(--gut);bottom:var(--gut);text-align:right}" +
-  ".gf-skytext span{display:inline-block;opacity:0;filter:blur(8px);transform:translateY(.3em);transition:opacity .55s ease,filter .55s ease,transform .6s cubic-bezier(.2,.8,.2,1)}" +
-  ".gf-skytext.gf-on span{opacity:1;filter:blur(0);transform:translateY(0)}" +
-  ".gf-skytext.gf-on .gf-st2 span{transition-delay:.25s}" +
-  ".gf-skytext .gf-g2{color:rgba(255,255,255,.62)}" +
   ".gf-blackout{position:absolute;z-index:60;inset:0;background:#000;opacity:0;pointer-events:none}" +
   /* black: the sentence */
   ".gf-trackB{position:relative;height:calc(var(--gf-h) * 5);background:#000}" +
