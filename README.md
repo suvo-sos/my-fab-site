@@ -6,7 +6,7 @@ A scroll-story portfolio site for Ankita Gorain, built from the
 Glyph Fan Motion template (React + Vite + Tailwind CSS v4, MIT).
 Pixel icons turn into the headline letters, art cards scatter and fan
 out, a device chip grows into a sky you dive into, then a sentence
-slides past on black and client notes fly up.
+slides past on black and social cards fly up.
 
 Personalised from the template: name and headline are
 `Ankita Gorain`, title is `Ankita Gorain`, and Say hello / Contact

@@ -163,6 +163,30 @@ function PixelMark({ h }: { h: number }) {
   )
 }
 
+/* brand marks (CC0 simple-icons paths, except Instagram which is drawn) */
+const SOC_PATHS: Record<string, string> = {
+  github: "M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12",
+  linkedin: "M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z",
+  x: "M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z",
+  facebook: "M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z",
+}
+
+function SocLogo({ id }: { id: string }) {
+  if (id === "instagram")
+    return (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+        <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+        <circle cx="12" cy="12" r="4.25" />
+        <circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none" />
+      </svg>
+    )
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d={SOC_PATHS[id] || SOC_PATHS.github} />
+    </svg>
+  )
+}
+
 // #region schedule
 /* When each headline slot pops in as an icon and when it turns into its letter (ms after load).
    The first 8 icons pop in a quick run; later ones pop a little before their turn. Letters turn
@@ -258,12 +282,12 @@ export default function GlyphFanMotionTemplate({
     [name]
   )
 
-  const NOTES = [
-    { c: "#f6e37a", q: name + " rebuilt our launch hero in a week. It installs like any other component and nobody had to touch the CSS.", role: "Product lead" },
-    { c: "#8fc3f2", q: "He measures everything. The gutters lined up at every breakpoint we tried, on the first pass.", role: "Design director" },
-    { c: "#f29ad8", q: "Every animation shipped with reduced motion handled. That alone cleared our accessibility review.", role: "Engineering manager" },
-    { c: "#9de57c", q: "Our page finally moves the way the brand feels: calm, smooth and still fast on old phones.", role: "Founder" },
-    { c: "#f5a861", q: "Clear props, sensible defaults, one file. We changed the copy and shipped it the same afternoon.", role: "Frontend lead" },
+  const SOCIALS = [
+    { c: "#181717", name: "GitHub", handle: "example", url: "https://github.com/example", logo: "github" },
+    { c: "#e1306c", name: "Instagram", handle: "@Instagram", url: "https://www.instagram.com/instagram/", logo: "instagram" },
+    { c: "#0a66c2", name: "LinkedIn", handle: "in/example", url: "https://www.linkedin.com/in/example", logo: "linkedin" },
+    { c: "#000000", name: "X", handle: "@example", url: "https://x.com/example", logo: "x" },
+    { c: "#1877f2", name: "Facebook", handle: "example", url: "https://www.facebook.com/example", logo: "facebook" },
   ]
 
   React.useEffect(() => {
@@ -554,7 +578,7 @@ export default function GlyphFanMotionTemplate({
       const P = narrow ? POS_N : POS_W
       notes.forEach((n, i) => {
         const qq = ease(smooth(AT[i], AT[i] + 0.55, v))
-        const gone = i < 3 ? exit : 0
+        const gone = 0
         const x = P[i][0] * W - nw / 2, y = P[i][1] * H - nh / 2 + (1 - qq) * H * 0.85 - gone * H * 1.15
         const z = -(1 - qq) * 900
         put(n, "transform", "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px," + z.toFixed(0) + "px) rotateX(" + ((1 - qq) * 58).toFixed(2) + "deg) rotate(" + (P[i][2] + (1 - qq) * (i % 2 ? 24 : -20)).toFixed(2) + "deg)")
@@ -769,29 +793,25 @@ export default function GlyphFanMotionTemplate({
           <span className="gf-ring gf-ringC" style={{ ["--i" as string]: 1 } as React.CSSProperties} />
           <h2 className="gf-nhead">
             <span className="gf-l">
-              <span style={D(0)}>The work</span>{" "}
-              <span className="gf-badges" style={D(1)} aria-hidden="true">
-                <i className="gf-b1">✦</i>
-                <i className="gf-b2">UI</i>
-                <i className="gf-b3">TSX</i>
-              </span>{" "}
-              <span className="gf-g3" style={D(2)}>speaks.</span>
+              <span style={D(0)}>My socials.</span>
             </span>
             <span className="gf-l">
-              <span className="gf-g3" style={D(3)}>Clients</span> <span style={D(4)}>agree.</span>
+              <span className="gf-g3" style={D(1)}>Reach out to me.</span>
             </span>
           </h2>
-          {NOTES.map((n, i) => (
-            <figure key={i} className="gf-note" style={{ ["--nc" as string]: n.c } as React.CSSProperties}>
-              <blockquote>“{n.q}”</blockquote>
-              <figcaption>
-                <span className="gf-av">C{i + 1}</span>
-                <span>
-                  <b>Client {i + 1}</b>
-                  <small>{n.role}</small>
+          {SOCIALS.map((s, i) => (
+            <a key={i} className="gf-note gf-social" style={{ ["--nc" as string]: s.c } as React.CSSProperties} href={s.url} target="_blank" rel="noreferrer" aria-label={s.name + " " + s.handle}>
+              <span className="gf-soc-top">
+                <span className="gf-soc-logo">
+                  <SocLogo id={s.logo} />
                 </span>
-              </figcaption>
-            </figure>
+                <span className="gf-soc-name">{s.name}</span>
+              </span>
+              <span className="gf-soc-handle">
+                <span>{s.handle}</span>
+                <b aria-hidden="true">↗</b>
+              </span>
+            </a>
           ))}
         </div>
       </section>
@@ -903,6 +923,14 @@ const CSS =
   ".gf-note figcaption b{display:block;font-weight:600}" +
   ".gf-note figcaption small{display:block;font-size:.85em;opacity:.65}" +
   ".gf-av{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#161616;color:#fff;font-weight:700;font-size:.85em}" +
+  ".gf-social{background:var(--nc);color:#fff}" +
+  ".gf-soc-top{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--gf-nw,260px)*.04)}" +
+  ".gf-soc-logo{display:block;width:calc(var(--gf-nw,260px)*.26);height:calc(var(--gf-nw,260px)*.26)}" +
+  ".gf-soc-logo svg{width:100%;height:100%;display:block}" +
+  ".gf-soc-name{font-size:calc(var(--gf-nw,260px)*.075);line-height:1.1;font-weight:700;letter-spacing:-.01em}" +
+  ".gf-soc-handle{display:flex;align-items:center;justify-content:space-between;font-size:calc(var(--gf-nw,260px)*.05);line-height:1.2;font-weight:600;opacity:.95}" +
+  ".gf-soc-handle b{font-weight:700;transition:transform .25s}" +
+  "@media (hover:hover) and (pointer:fine){.gf-social:hover .gf-soc-handle b{transform:translate(2px,-2px)}}" +
   /* narrow screens */
   "@media (max-width:760px){.gf-links{display:none}.gf-nav{height:56px}}" +
   "@media (hover:hover) and (pointer:fine){.gf-links a:hover{color:var(--color-foreground)}.gf-pill:hover b{transform:translateX(3px)}.gf-cta:hover b{transform:translateY(3px)}.gf-sayhi:hover b{transform:translate(2px,-2px)}}" +
