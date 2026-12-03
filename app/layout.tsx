@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Instrument_Serif } from "next/font/google";
+import { Homemade_Apple } from "next/font/google";
 import "./globals.css";
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const homemadeApple = Homemade_Apple({
+  variable: "--font-homemade-apple",
   subsets: ["latin"],
   weight: ["400"],
 });
@@ -19,7 +19,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${instrumentSerif.variable} h-full antialiased`}>
+    <html lang="en" className={`${homemadeApple.variable} h-full antialiased`}>
       <body className="min-h-full bg-black font-sans text-white">
         {children}
       </body>
