@@ -674,19 +674,19 @@ export default function GlyphFanMotionTemplate({
           <div className="gf-h2wrap">
             <h2 className="gf-h2">
               <span className="gf-l">
-                <span className="gf-g" style={D(0)}>I am a</span> <span style={D(1)}>Computer</span>{" "}
-                <span className="gf-g" style={D(2)}>Engineering</span>{" "}
+                <span className="gf-g" style={D(0)}>Hello,</span> <span style={D(1)}>I am</span>{" "}
+                <span style={D(2)}>Ankita Gorain,</span>{" "}
                 <span className="gf-chip" style={D(3)} aria-hidden="true">
                   <span className="gf-sky" />
                   <img src={base + "device.webp"} alt="" width={715} height={986} />
                 </span>
               </span>
               <span className="gf-l">
-                <span style={D(4)}>student,</span> <span className="gf-g" style={D(5)}>learning</span> <span style={D(6)}>by</span> <span className="gf-g" style={D(7)}>building</span>
+                <span className="gf-g" style={D(4)}>a</span> <span style={D(5)}>Computer</span> <span style={D(6)}>Engineering</span> <span className="gf-g" style={D(7)}>student</span>
               </span>
             </h2>
             <a className="gf-pill gf-cta" href="#gf-work" style={D(8)}>
-              View all work <b aria-hidden="true">→</b>
+              View My Work <b aria-hidden="true">↓</b>
             </a>
           </div>
 
@@ -924,5 +924,5 @@ const CSS =
   ".gf-av{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#161616;color:#fff;font-weight:700;font-size:.85em}" +
   /* narrow screens */
   "@media (max-width:760px){.gf-links{display:none}.gf-nav{height:56px}}" +
-  "@media (hover:hover) and (pointer:fine){.gf-links a:hover{color:var(--color-foreground)}.gf-pill:hover b{transform:translateX(3px)}}" +
+  "@media (hover:hover) and (pointer:fine){.gf-links a:hover{color:var(--color-foreground)}.gf-pill:hover b{transform:translateX(3px)}.gf-cta:hover b{transform:translateY(3px)}}" +
   "@media (prefers-reduced-motion:reduce){.gf-root *{transition:none !important}}"
