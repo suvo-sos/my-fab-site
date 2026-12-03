@@ -6,7 +6,7 @@ export default function Home() {
     <CloudShader className="h-screen w-full">
       <StrokeDrawType
         text="Ankita Gorain"
-        trigger="mount"
+        trigger="hover"
         fontFamily="var(--font-homemade-apple), cursive"
         fontSize={160}
         fontWeight={400}
