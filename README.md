@@ -1,6 +1,6 @@
 # my-fab-site
 
-A single-page Next.js site with **Ankita Gorain** centred on the page over an animated cloud shader — the name whispers in word by word (GSAP), in Instrument Serif. Built on the WhisperText component (`components/ui/whisper-text.tsx`).
+A single-page Next.js site with **Ankita Gorain** over an animated cloud shader, in Instrument Serif. The name whispers in word by word (GSAP, `components/ui/whisper-text.tsx`), then a single scroll turns the sky from day to night — stars fade in — and the name glides up to just below the top centre. Scroll back up and it's daytime again.
 
 ```bash
 npm install
