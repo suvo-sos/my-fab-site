@@ -1,9 +1,11 @@
+import { CloudShader } from "@/components/ui/cloud-shader";
+
 export default function Home() {
   return (
-    <main className="flex min-h-screen items-center justify-center bg-black px-6 text-white">
-      <h1 className="text-center text-5xl font-bold leading-none tracking-tight sm:text-7xl md:text-8xl">
+    <CloudShader className="h-screen w-full">
+      <h1 className="px-6 text-center text-5xl font-bold leading-none tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.45)] sm:text-7xl md:text-8xl">
         Ankita Nagati
       </h1>
-    </main>
+    </CloudShader>
   );
 }
