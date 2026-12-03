@@ -9,7 +9,8 @@ out, a device chip grows into a sky you dive into, then a sentence
 slides past on black and client notes fly up.
 
 Personalised from the template: name and headline are
-`Ankita Gorain`, title is `Ankita Gorain`, no contact email set.
+`Ankita Gorain`, title is `Ankita Gorain`, and Say hello / Contact
+open `mailto:suvo.uio@gmail.com`.
 Card / device / icon artwork is served from the template author's
 host (`kedhar-components.pages.dev/glyph-fan-motion-template/`).
 
