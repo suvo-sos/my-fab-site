@@ -348,9 +348,12 @@ export default function GlyphFanMotionTemplate({
         T.b = Math.max(T.b, r.bottom - sr.top - lift)
       }
       qa(".gf-h2 .gf-l > span, .gf-h2wrap .gf-cta").forEach((e) => add(e.getBoundingClientRect()))
-      const sub = q(".gf-sub"), rg = document.createRange()
-      rg.selectNodeContents(sub)
-      add(rg.getBoundingClientRect())
+      const sub = q(".gf-sub")
+      if (sub) {
+        const rg = document.createRange()
+        rg.selectNodeContents(sub)
+        add(rg.getBoundingClientRect())
+      }
       const pad = 18
       T.l -= pad; T.r += pad; T.t -= pad; T.b += pad
       const navB = q(".gf-nav").offsetHeight + 10
@@ -671,21 +674,18 @@ export default function GlyphFanMotionTemplate({
           <div className="gf-h2wrap">
             <h2 className="gf-h2">
               <span className="gf-l">
-                <span className="gf-g" style={D(0)}>From</span> <span style={D(1)}>sketch</span>{" "}
-                <span className="gf-chip" style={D(2)} aria-hidden="true">
+                <span className="gf-g" style={D(0)}>I am a</span> <span style={D(1)}>Computer</span>{" "}
+                <span className="gf-g" style={D(2)}>Engineering</span>{" "}
+                <span className="gf-chip" style={D(3)} aria-hidden="true">
                   <span className="gf-sky" />
                   <img src={base + "device.webp"} alt="" width={715} height={986} />
-                </span>{" "}
-                <span className="gf-g" style={D(3)}>to</span> <span style={D(4)}>component</span>
+                </span>
               </span>
               <span className="gf-l">
-                <span style={D(5)}>shipped</span> <span className="gf-g" style={D(6)}>through</span> <span style={D(7)}>real code</span>
+                <span style={D(4)}>student,</span> <span className="gf-g" style={D(5)}>learning</span> <span style={D(6)}>by</span> <span className="gf-g" style={D(7)}>building</span>
               </span>
             </h2>
-            <p className="gf-sub" style={D(8)}>
-              {name} turns rough ideas into React components people install.
-            </p>
-            <a className="gf-pill gf-cta" href="#gf-work" style={D(9)}>
+            <a className="gf-pill gf-cta" href="#gf-work" style={D(8)}>
               View all work <b aria-hidden="true">→</b>
             </a>
           </div>
