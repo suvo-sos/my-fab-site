@@ -621,7 +621,7 @@ export default function GlyphFanMotionTemplate({
         <div className="gf-stageA">
           <nav className="gf-nav" aria-label="Main">
             <a className="gf-logo" href="#gf-top" data-n="0" aria-label={name + ", home"}>
-              <span>K</span>
+              <span>A</span>
               <i />
             </a>
             <div className="gf-links">
@@ -631,8 +631,8 @@ export default function GlyphFanMotionTemplate({
                 </a>
               ))}
             </div>
-            <a className="gf-pill" data-n="7" href={contact}>
-              Say hello <b aria-hidden="true">→</b>
+            <a className="gf-pill gf-sayhi" data-n="7" href={contact}>
+              Say hello <b aria-hidden="true">↗</b>
             </a>
           </nav>
 
@@ -905,5 +905,5 @@ const CSS =
   ".gf-av{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#161616;color:#fff;font-weight:700;font-size:.85em}" +
   /* narrow screens */
   "@media (max-width:760px){.gf-links{display:none}.gf-nav{height:56px}}" +
-  "@media (hover:hover) and (pointer:fine){.gf-links a:hover{color:var(--color-foreground)}.gf-pill:hover b{transform:translateX(3px)}.gf-cta:hover b{transform:translateY(3px)}}" +
+  "@media (hover:hover) and (pointer:fine){.gf-links a:hover{color:var(--color-foreground)}.gf-pill:hover b{transform:translateX(3px)}.gf-cta:hover b{transform:translateY(3px)}.gf-sayhi:hover b{transform:translate(2px,-2px)}}" +
   "@media (prefers-reduced-motion:reduce){.gf-root *{transition:none !important}}"
