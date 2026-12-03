@@ -283,11 +283,11 @@ export default function GlyphFanMotionTemplate({
   )
 
   const SOCIALS = [
-    { c: "#181717", name: "GitHub", handle: "example", url: "https://github.com/example", logo: "github" },
-    { c: "#e1306c", name: "Instagram", handle: "@Instagram", url: "https://www.instagram.com/instagram/", logo: "instagram" },
-    { c: "#0a66c2", name: "LinkedIn", handle: "in/example", url: "https://www.linkedin.com/in/example", logo: "linkedin" },
-    { c: "#000000", name: "X", handle: "@example", url: "https://x.com/example", logo: "x" },
-    { c: "#1877f2", name: "Facebook", handle: "example", url: "https://www.facebook.com/example", logo: "facebook" },
+    { c: "#f6e37a", name: "GitHub", handle: "example", url: "https://github.com/example", logo: "github" },
+    { c: "#8fc3f2", name: "Instagram", handle: "@Instagram", url: "https://www.instagram.com/instagram/", logo: "instagram" },
+    { c: "#f29ad8", name: "LinkedIn", handle: "in/example", url: "https://www.linkedin.com/in/example", logo: "linkedin" },
+    { c: "#9de57c", name: "X", handle: "@example", url: "https://x.com/example", logo: "x" },
+    { c: "#f5a861", name: "Facebook", handle: "example", url: "https://www.facebook.com/example", logo: "facebook" },
   ]
 
   React.useEffect(() => {
@@ -923,7 +923,6 @@ const CSS =
   ".gf-note figcaption b{display:block;font-weight:600}" +
   ".gf-note figcaption small{display:block;font-size:.85em;opacity:.65}" +
   ".gf-av{display:grid;place-items:center;width:2.4em;height:2.4em;border-radius:50%;background:#161616;color:#fff;font-weight:700;font-size:.85em}" +
-  ".gf-social{background:var(--nc);color:#fff}" +
   ".gf-soc-top{display:flex;flex-direction:column;align-items:flex-start;gap:calc(var(--gf-nw,260px)*.04)}" +
   ".gf-soc-logo{display:block;width:calc(var(--gf-nw,260px)*.26);height:calc(var(--gf-nw,260px)*.26)}" +
   ".gf-soc-logo svg{width:100%;height:100%;display:block}" +
