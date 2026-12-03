@@ -8,11 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-homemade-apple);
+  --font-sans: var(--font-instrument-serif);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-homemade-apple), cursive;
+  font-family: var(--font-instrument-serif), Georgia, serif;
 }
